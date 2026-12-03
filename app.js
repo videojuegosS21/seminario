@@ -310,7 +310,13 @@ const projects = [
     "description": "Roguelike de acción y acertijos en el que una pequeña araña se aventura en un hormiguero, derrota enemigos y obtiene nutrientes para crecer y sobrevivir.",
     "descriptionSource": "Ficha del anuario",
     "year": 2026,
-    "semester": 2
+    "semester": 2,
+    "videos": [
+      {
+        "title": "Muestra del juego",
+        "id": "1AmoQU7w91ZzW39EIYek2Itsxfae4IzV6"
+      }
+    ]
   },
   {
     "name": "FormoCook",
@@ -456,6 +462,16 @@ const projects = [
         "caption": "Tablero principal del juego",
         "preview": "images/como-din/01-thumb.webp"
       }
+    ],
+    "videos": [
+      {
+        "title": "Grabación de pantalla 1",
+        "id": "1ToJxBksNh1CFV390qT0WusqOx9gr8uWY"
+      },
+      {
+        "title": "Grabación de pantalla 2",
+        "id": "1LVlPzsTgJGoM3JwBXT1vob8eDOAsI4W3"
+      }
     ]
   },
   {
@@ -479,7 +495,13 @@ const projects = [
     "description": "Juego narrativo de acertijos en el que el jugador realiza tareas repetitivas para superar obstáculos, mientras estas acciones lo corrompen progresivamente.",
     "descriptionSource": "Ficha del anuario",
     "year": 2026,
-    "semester": 2
+    "semester": 2,
+    "videos": [
+      {
+        "title": "Gameplay",
+        "id": "1bOWXTrpR0KTqmGzUGKJgGzQo_CUQfYR8"
+      }
+    ]
   },
   {
     "name": "Últimos 60 Segundos",
@@ -550,7 +572,13 @@ const projects = [
     "description": "Shooter de perspectiva cenital en pixel art. Recorré tres mundos, sobreviví a oleadas de slimes, mejorá tu arsenal y enfrentate al Rey Slime.",
     "descriptionSource": "Ficha del anuario",
     "year": 2026,
-    "semester": 2
+    "semester": 2,
+    "videos": [
+      {
+        "title": "Tráiler",
+        "id": "1GTb3TOi9vYm9QHIPe6IF9rFi78ffpA7B"
+      }
+    ]
   },
   {
     "name": "Dead Point",
@@ -764,7 +792,17 @@ const projects = [
     "description": "Juego de plataformas y acertijos que propone superar obstáculos mediante ingenio y resolución de desafíos.",
     "descriptionSource": "Ficha del anuario",
     "year": 2026,
-    "semester": 2
+    "semester": 2,
+    "videos": [
+      {
+        "title": "Gameplay: victoria",
+        "id": "1IBSJjmynVj8M-q2gYYYl88SK75qb--3n"
+      },
+      {
+        "title": "Gameplay: derrota",
+        "id": "1dlULcxhAqlYgjVoy92OlxbztQvMzeqTk"
+      }
+    ]
   },
   {
     "name": "Session FPV",
@@ -802,7 +840,17 @@ const projects = [
     "description": "Simulador de drones en primera persona orientado al aprendizaje de vuelos freestyle en escenarios inspirados en ubicaciones reales.",
     "descriptionSource": "Ficha del anuario",
     "year": 2026,
-    "semester": 2
+    "semester": 2,
+    "videos": [
+      {
+        "title": "Gameplay",
+        "id": "18pPOaZOfsuKDbaubPGkSfWMniKgiddOF"
+      },
+      {
+        "title": "Calibración",
+        "id": "1Cxhd42pLOZzYkdwcEbcnq0plpLY3Pypk"
+      }
+    ]
   },
   {
     "name": "Project Genesis",
@@ -882,8 +930,45 @@ const dialogTitle = document.getElementById('dialogTitle');
 const dialogPeople = document.getElementById('dialogPeople');
 const dialogTag = document.getElementById('dialogTag');
 document.getElementById('closeDialog').addEventListener('click', ()=>galleryDialog.close());
+const videoPanel = document.getElementById('videoPanel');
+function videoLinks(project){
+ const links=document.createElement('div'); links.className='video-controls';
+ for(const video of project.videos || []){
+   const a=document.createElement('a'); a.href=video.url || 'https://drive.google.com/file/d/'+video.id+'/view';
+   a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=video.title+' · '+(video.url && /youtu/.test(video.url)?'YouTube':'Google Drive')+' ↗'; links.append(a);
+ }
+ return links;
+}
+function showVideos(project){
+ videoPanel.replaceChildren(); videoPanel.hidden = !project.videos?.length;
+ if(videoPanel.hidden) return;
+ const h=document.createElement('h4'); h.textContent='Videos del proyecto'; videoPanel.append(h,videoLinks(project));
+}
+let visibleProjects = [], activeProject = null;
+const prevProject = document.getElementById('prevProject');
+const nextProject = document.getElementById('nextProject');
+function galleryProjects(){return visibleProjects.filter(p=>p.gallery?.length);}
+function updateNavigation(){
+ const list=galleryProjects(), pos=list.indexOf(activeProject);
+ prevProject.disabled=pos<=0; nextProject.disabled=pos<0 || pos>=list.length-1;
+ prevProject.title=pos>0?list[pos-1].name:'Primer proyecto';
+ nextProject.title=pos>=0 && pos<list.length-1?list[pos+1].name:'Último proyecto';
+ document.getElementById('projectPosition').textContent=`Proyecto ${pos+1} de ${list.length}`;
+}
+function moveProject(delta){
+ const list=galleryProjects(), target=list[list.indexOf(activeProject)+delta];
+ if(target) openGallery(target);
+}
+prevProject.addEventListener('click',()=>moveProject(-1));
+nextProject.addEventListener('click',()=>moveProject(1));
+galleryDialog.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.matches('input,textarea,select,[contenteditable]'))return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();moveProject(e.key==='ArrowLeft'?-1:1);}
+});
 function openGallery(project, idx=0){
  if(!project.gallery || !project.gallery.length) return;
+ activeProject = project;
+ updateNavigation();
  dialogTitle.textContent = project.name;
  dialogPeople.textContent = project.students;
  document.getElementById('dialogPeriod').textContent = periodLabel(project);
@@ -906,11 +991,15 @@ function openGallery(project, idx=0){
    thumbs.append(b);
  });
  setHero(idx);
- galleryDialog.showModal();
+ showVideos(project);
+ if(!galleryDialog.open) galleryDialog.showModal();
+ galleryDialog.scrollTop=0;
+ thumbs.scrollTop=0;
 }
 function render(){
  let list = projects.filter(p => norm((p.name + ' ' + p.students + ' ' + p.description)).includes(norm(search.value.trim())) && (!yearFilter.value || String(p.year) === yearFilter.value) && (!semesterFilter.value || String(p.semester) === semesterFilter.value));
  if(sort.value === 'az') list = [...list].sort((a,b)=>a.name.localeCompare(b.name,'es'));
+ visibleProjects = list;
  document.getElementById('count').textContent = `${list.length} de ${projects.length} proyectos`;
  grid.replaceChildren();
  for(const project of list){
@@ -965,6 +1054,7 @@ function render(){
    period.className = 'project-period';
    period.textContent = periodLabel(project);
    content.append(tag, period, title, people, description, actions);
+   if(project.videos?.length) content.append(videoLinks(project));
    card.append(cover, content);
    grid.append(card);
  }

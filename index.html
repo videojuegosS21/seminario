@@ -31,7 +31,12 @@
 Tecnicatura Universitaria en Diseño y Desarrollo de Videojuegos · Universidad Siglo 21<br>
 <span class="muted-note">26 proyectos con filtros por año y semestre, descripciones y galerías.</span>
 </footer>
-<dialog id="galleryDialog">
+<dialog id="galleryDialog" aria-labelledby="dialogTitle">
+<nav class="project-nav" aria-label="Navegación entre proyectos">
+<button type="button" id="prevProject" aria-label="Proyecto anterior">‹ <span>Anterior</span></button>
+<span id="projectPosition" aria-live="polite"></span>
+<button type="button" id="nextProject" aria-label="Proyecto siguiente"><span>Siguiente</span> ›</button>
+</nav>
 <div class="modal-head">
 <div>
 <small id="dialogTag">Proyecto</small>
@@ -49,6 +54,7 @@ Tecnicatura Universitaria en Diseño y Desarrollo de Videojuegos · Universidad 
 </figure>
 <div class="thumbs" id="thumbs"></div>
 </div>
+<section id="videoPanel" hidden></section>
 </dialog>
 <script src="app.js" defer></script>
 </body>
