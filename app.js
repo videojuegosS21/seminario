@@ -557,16 +557,62 @@ const projects = [
     "students": "Patricio Javier García Sánchez",
     "url": "https://patrickpyro.itch.io/dead-point",
     "i": 18,
-    "description": "Descripción pendiente de documentación verificable.",
-    "descriptionSource": "Sin fuente descriptiva accesible",
+    "description": "Prototipo 3D con escenarios boscosos y montañosos, una zona de aterrizaje y un helicóptero.",
+    "descriptionSource": "Capturas compartidas (descripción provisional)",
     "year": 2026,
-    "semester": 2
+    "semester": 2,
+    "gallery": [
+      {
+        "src": "images/dead-point/01.webp",
+        "preview": "images/dead-point/01-thumb.webp",
+        "caption": "Escenario exterior"
+      },
+      {
+        "src": "images/dead-point/02.webp",
+        "preview": "images/dead-point/02-thumb.webp",
+        "caption": "Helicóptero y zona de aterrizaje"
+      },
+      {
+        "src": "images/dead-point/03.webp",
+        "preview": "images/dead-point/03-thumb.webp",
+        "caption": "Vista aérea del mapa"
+      }
+    ],
+    "thumb": "images/dead-point/02-thumb.webp"
   },
   {
     "name": "The Slug's Quest",
     "students": "Agustín Ariel Schmidt",
     "url": "https://lawawatrambolica.itch.io/the-slugs-quest",
     "i": 19,
+    "thumb": "images/the-slugs-quest/cover.webp",
+    "gallery": [
+      {
+        "src": "images/the-slugs-quest/cover.webp",
+        "preview": "images/the-slugs-quest/cover.webp",
+        "caption": "Portada original"
+      },
+      {
+        "src": "images/the-slugs-quest/01.webp",
+        "preview": "images/the-slugs-quest/01-thumb.webp",
+        "caption": "Arte de personajes y enemigos"
+      },
+      {
+        "src": "images/the-slugs-quest/02.webp",
+        "preview": "images/the-slugs-quest/02-thumb.webp",
+        "caption": "Tutorial inicial y disparo a botones"
+      },
+      {
+        "src": "images/the-slugs-quest/03.webp",
+        "preview": "images/the-slugs-quest/03-thumb.webp",
+        "caption": "Combate contra enemigo verde"
+      },
+      {
+        "src": "images/the-slugs-quest/04.webp",
+        "preview": "images/the-slugs-quest/04-thumb.webp",
+        "caption": "Pantalla de controles"
+      }
+    ],
     "description": "Juego de plataformas 2D con desplazamiento lateral y elementos de disparos.",
     "descriptionSource": "Etiquetas indexadas de itch.io (descripción provisional)",
     "descriptionSourceUrl": "https://itch.io/games/new-and-popular/genre-platformer/genre-shooter?page=2",
@@ -750,21 +796,6 @@ const projects = [
         "src": "images/session-fpv/05.webp",
         "caption": "Configuración de radio",
         "preview": "images/session-fpv/05-thumb.webp"
-      },
-      {
-        "src": "images/session-fpv/06.webp",
-        "caption": "Vista general del circuito con helipuerto",
-        "preview": "images/session-fpv/06-thumb.webp"
-      },
-      {
-        "src": "images/session-fpv/07.webp",
-        "caption": "Mapa aéreo del escenario",
-        "preview": "images/session-fpv/07-thumb.webp"
-      },
-      {
-        "src": "images/session-fpv/08.webp",
-        "caption": "Zona de despegue con helicóptero",
-        "preview": "images/session-fpv/08-thumb.webp"
       }
     ],
     "thumb": "images/session-fpv/cover.webp",
