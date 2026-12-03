@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Showcase | Seminarios de Videojuegos</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+<div class="brand"><img src="https://upload.wikimedia.org/wikipedia/commons/0/07/Logo_de_la_Universidad_Siglo_21.svg" alt="Universidad Siglo 21" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>UNIVERSIDAD <strong>SIGLO 21</strong></span><div class="edition">SHOWCASE</div></div>
+<small>Universidad Siglo 21 / Diseño y Desarrollo de Videojuegos</small>
+<h1>Seminarios Showcase</h1>
+<p>Una colección de proyectos de Seminario de Práctica Profesional.<br>Explorá los videojuegos y conocé a sus creadores.</p>
+</header>
+<main>
+<div class="toolbar">
+<input id="search" aria-label="Buscar proyectos o estudiantes" placeholder="Buscar proyecto, estudiante o descripción…">
+<select id="yearFilter" aria-label="Filtrar por año"><option value="">Todos los años</option></select>
+<select id="semesterFilter" aria-label="Filtrar por semestre"><option value="">Todos los semestres</option><option value="1">Primer semestre</option><option value="2">Segundo semestre</option></select>
+<select id="sort" aria-label="Orden">
+<option value="original">Orden original</option>
+<option value="az">Nombre A–Z</option>
+</select>
+<button type="button" id="resetFilters">Limpiar filtros</button>
+<span id="count" aria-live="polite"></span>
+</div>
+<div class="grid" id="grid"></div>
+</main>
+<footer>
+Tecnicatura Universitaria en Diseño y Desarrollo de Videojuegos · Universidad Siglo 21<br>
+<span class="muted-note">26 proyectos con filtros por año y semestre, descripciones y galerías.</span>
+</footer>
+<dialog id="galleryDialog">
+<div class="modal-head">
+<div>
+<small id="dialogTag">Proyecto</small>
+<h3 id="dialogTitle">Galería</h3>
+<p id="dialogPeople"></p>
+<p id="dialogPeriod" class="project-period"></p>
+<p id="dialogDescription"></p>
+</div>
+<button class="close" id="closeDialog" aria-label="Cerrar galería">Cerrar ✕</button>
+</div>
+<div class="modal-body">
+<figure class="hero">
+<img id="heroImage" alt="Vista principal del proyecto">
+<figcaption id="heroCaption"></figcaption>
+</figure>
+<div class="thumbs" id="thumbs"></div>
+</div>
+</dialog>
+<script src="app.js" defer></script>
+</body>
+</html>
