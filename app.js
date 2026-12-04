@@ -930,7 +930,6 @@ const projects = [
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const grid = document.getElementById('grid');
 const search = document.getElementById('search');
-const sort = document.getElementById('sort');
 const yearFilter = document.getElementById('yearFilter');
 const semesterFilter = document.getElementById('semesterFilter');
 const periodLabel = p => `${p.year} · ${p.semester === 1 ? 'Primer semestre' : 'Segundo semestre'}`;
@@ -1049,7 +1048,7 @@ function openGallery(project, idx=0, focusVideo=false){
 }
 function render(){
  let list = projects.filter(p => norm((p.name + ' ' + p.students + ' ' + p.description)).includes(norm(search.value.trim())) && (!yearFilter.value || String(p.year) === yearFilter.value) && (!semesterFilter.value || String(p.semester) === semesterFilter.value));
- if(sort.value === 'az') list = [...list].sort((a,b)=>a.name.localeCompare(b.name,'es'));
+ list.sort((a,b)=>a.name.localeCompare(b.name,'es',{sensitivity:'base',numeric:true}));
  visibleProjects = list;
  document.getElementById('count').textContent = `${list.length} de ${projects.length} proyectos`;
  grid.replaceChildren();
@@ -1119,10 +1118,9 @@ function render(){
  if(!list.length){const p=document.createElement('p'); p.textContent='No se encontraron proyectos.'; grid.append(p);}
 }
 search.addEventListener('input', render);
-sort.addEventListener('change', render);
 yearFilter.addEventListener('change', render);
 semesterFilter.addEventListener('change', render);
 document.getElementById('resetFilters').addEventListener('click', () => {
- search.value = ''; yearFilter.value = ''; semesterFilter.value = ''; sort.value = 'original'; render();
+ search.value = ''; yearFilter.value = ''; semesterFilter.value = ''; render();
 });
 render();
