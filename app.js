@@ -132,7 +132,15 @@ const projects = [
     "description": "Juego de estrategia y defensa de torres en pixel art, cuya propuesta prescinde de caminos predefinidos.",
     "descriptionSource": "itch.io (resultado indexado)",
     "year": 2026,
-    "semester": 2
+    "semester": 2,
+    "videos": [
+      {
+        "title": "Video de BarnFare",
+        "provider": "youtube",
+        "id": "fR88NPEejqY",
+        "url": "https://www.youtube.com/watch?v=fR88NPEejqY"
+      }
+    ]
   },
   {
     "name": "Aldrich and the Ashen Woods",
@@ -606,7 +614,15 @@ const projects = [
         "caption": "Vista aérea del mapa"
       }
     ],
-    "thumb": "images/dead-point/02-thumb.webp"
+    "thumb": "images/dead-point/02-thumb.webp",
+    "videos": [
+      {
+        "title": "Video de Dead Point",
+        "provider": "youtube",
+        "id": "BnVLsfA8Wac",
+        "url": "https://www.youtube.com/watch?v=BnVLsfA8Wac"
+      }
+    ]
   },
   {
     "name": "The Slug's Quest",
@@ -953,7 +969,7 @@ function showVideos(project){
  const choices=document.createElement('div'); choices.className='video-choices';
  const screen=document.createElement('div'); screen.className='video-screen';
  const hint=document.createElement('p'); hint.className='video-hint';
- hint.textContent='Seleccioná un video para cargar el reproductor de Google Drive.';
+ hint.textContent='Seleccioná un video para cargar el reproductor.';
  screen.append(hint);
  const buttons=[];
  videos.forEach((video,i)=>{
@@ -964,14 +980,15 @@ function showVideos(project){
      buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
      const frame=document.createElement('iframe');
      frame.title=project.name+' — '+video.title;
-     frame.src='https://drive.google.com/file/d/'+encodeURIComponent(video.id)+'/preview';
-     frame.allow='autoplay; fullscreen'; frame.allowFullscreen=true;
+     frame.src=video.provider==='youtube' ? 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video.id) : 'https://drive.google.com/file/d/'+encodeURIComponent(video.id)+'/preview';
+     frame.referrerPolicy='strict-origin-when-cross-origin';
+     frame.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen'; frame.allowFullscreen=true;
      screen.append(frame);
    });
    buttons.push(b); choices.append(b);
  });
  const note=document.createElement('p'); note.className='video-note';
- note.textContent='Si el reproductor no está disponible, abrí el archivo directamente en Google Drive.';
+ note.textContent='Si el reproductor no está disponible, usá el enlace directo a Google Drive o YouTube.';
  videoPanel.append(h,choices,screen,note,videoLinks(project));
 }
 let visibleProjects = [], activeProject = null;
