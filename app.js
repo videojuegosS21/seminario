@@ -947,20 +947,12 @@ const dialogPeople = document.getElementById('dialogPeople');
 const dialogTag = document.getElementById('dialogTag');
 document.getElementById('closeDialog').addEventListener('click', ()=>galleryDialog.close());
 const videoPanel = document.getElementById('videoPanel');
-function videoLinks(project){
- const links=document.createElement('div'); links.className='video-controls';
- for(const video of project.videos || []){
-   const a=document.createElement('a'); a.href=video.url || 'https://drive.google.com/file/d/'+video.id+'/view';
-   a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=video.title+' · '+(video.url && /youtu/.test(video.url)?'YouTube':'Google Drive')+' ↗'; links.append(a);
- }
- return links;
-}
 function clearVideos(){
  // Removing the iframe destroys its browsing context and stops playback.
  videoPanel.replaceChildren(); videoPanel.hidden=true;
 }
 galleryDialog.addEventListener('close',()=>{if(!galleryDialog.open) clearVideos();});
-function showVideos(project){
+function showVideos(project, loadFirst=false){
  clearVideos();
  const videos=project.videos || [];
  if(!videos.length) return;
@@ -972,10 +964,18 @@ function showVideos(project){
  hint.textContent='Seleccioná un video para cargar el reproductor.';
  screen.append(hint);
  const buttons=[];
+ const direct=document.createElement('div'); direct.className='video-controls';
+ const directLink=document.createElement('a'); directLink.target='_blank'; directLink.rel='noopener noreferrer'; direct.append(directLink);
+ function setDirect(video){
+   directLink.href=video.url || (video.provider==='youtube' ? 'https://www.youtube.com/watch?v='+encodeURIComponent(video.id) : 'https://drive.google.com/file/d/'+encodeURIComponent(video.id)+'/view');
+   directLink.textContent='Ver video directamente en '+(video.provider==='youtube'?'YouTube':'Google Drive')+' ↗';
+ }
+ setDirect(videos[0]);
  videos.forEach((video,i)=>{
    const b=document.createElement('button'); b.type='button'; b.textContent=video.title;
    b.setAttribute('aria-pressed','false');
    b.addEventListener('click',()=>{
+     setDirect(video);
      screen.replaceChildren();
      buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
      const frame=document.createElement('iframe');
@@ -989,7 +989,8 @@ function showVideos(project){
  });
  const note=document.createElement('p'); note.className='video-note';
  note.textContent='Si el reproductor no está disponible, usá el enlace directo a Google Drive o YouTube.';
- videoPanel.append(h,choices,screen,note,videoLinks(project));
+ videoPanel.append(h,choices,screen,direct,note);
+ if(loadFirst) buttons[0].click();
 }
 let visibleProjects = [], activeProject = null;
 const prevProject = document.getElementById('prevProject');
@@ -1012,7 +1013,7 @@ galleryDialog.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.matches('input,textarea,select,[contenteditable]'))return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();moveProject(e.key==='ArrowLeft'?-1:1);}
 });
-function openGallery(project, idx=0){
+function openGallery(project, idx=0, focusVideo=false){
  if(!project.gallery || !project.gallery.length) return;
  activeProject = project;
  updateNavigation();
@@ -1038,10 +1039,16 @@ function openGallery(project, idx=0){
    thumbs.append(b);
  });
  setHero(idx);
- showVideos(project);
+ showVideos(project, focusVideo);
  if(!galleryDialog.open) galleryDialog.showModal();
  galleryDialog.scrollTop=0;
  thumbs.scrollTop=0;
+ if(focusVideo && !videoPanel.hidden){
+   requestAnimationFrame(()=>{if(galleryDialog.open && activeProject===project){
+     videoPanel.scrollIntoView({block:'start',behavior:'auto'});
+     videoPanel.querySelector('button')?.focus({preventScroll:true});
+   }});
+ }
 }
 function render(){
  let list = projects.filter(p => norm((p.name + ' ' + p.students + ' ' + p.description)).includes(norm(search.value.trim())) && (!yearFilter.value || String(p.year) === yearFilter.value) && (!semesterFilter.value || String(p.semester) === semesterFilter.value));
@@ -1101,7 +1108,14 @@ function render(){
    period.className = 'project-period';
    period.textContent = periodLabel(project);
    content.append(tag, period, title, people, description, actions);
-   if(project.videos?.length) content.append(videoLinks(project));
+   if(project.videos?.length){
+     const videoButton=document.createElement('button');
+     videoButton.type='button'; videoButton.className='buttonish video-button';
+     videoButton.textContent='▶ Ver video';
+     videoButton.setAttribute('aria-label','Ver video de '+project.name);
+     videoButton.addEventListener('click',()=>openGallery(project,0,true));
+     actions.append(videoButton);
+   }
    card.append(cover, content);
    grid.append(card);
  }
