@@ -939,10 +939,40 @@ function videoLinks(project){
  }
  return links;
 }
+function clearVideos(){
+ // Removing the iframe destroys its browsing context and stops playback.
+ videoPanel.replaceChildren(); videoPanel.hidden=true;
+}
+galleryDialog.addEventListener('close',()=>{if(!galleryDialog.open) clearVideos();});
 function showVideos(project){
- videoPanel.replaceChildren(); videoPanel.hidden = !project.videos?.length;
- if(videoPanel.hidden) return;
- const h=document.createElement('h4'); h.textContent='Videos del proyecto'; videoPanel.append(h,videoLinks(project));
+ clearVideos();
+ const videos=project.videos || [];
+ if(!videos.length) return;
+ videoPanel.hidden=false;
+ const h=document.createElement('h4'); h.textContent='Videos de gameplay';
+ const choices=document.createElement('div'); choices.className='video-choices';
+ const screen=document.createElement('div'); screen.className='video-screen';
+ const hint=document.createElement('p'); hint.className='video-hint';
+ hint.textContent='Seleccioná un video para cargar el reproductor de Google Drive.';
+ screen.append(hint);
+ const buttons=[];
+ videos.forEach((video,i)=>{
+   const b=document.createElement('button'); b.type='button'; b.textContent=video.title;
+   b.setAttribute('aria-pressed','false');
+   b.addEventListener('click',()=>{
+     screen.replaceChildren();
+     buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+     const frame=document.createElement('iframe');
+     frame.title=project.name+' — '+video.title;
+     frame.src='https://drive.google.com/file/d/'+encodeURIComponent(video.id)+'/preview';
+     frame.allow='autoplay; fullscreen'; frame.allowFullscreen=true;
+     screen.append(frame);
+   });
+   buttons.push(b); choices.append(b);
+ });
+ const note=document.createElement('p'); note.className='video-note';
+ note.textContent='Si el reproductor no está disponible, abrí el archivo directamente en Google Drive.';
+ videoPanel.append(h,choices,screen,note,videoLinks(project));
 }
 let visibleProjects = [], activeProject = null;
 const prevProject = document.getElementById('prevProject');
