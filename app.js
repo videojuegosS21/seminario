@@ -952,7 +952,7 @@ function clearVideos(){
  videoPanel.replaceChildren(); videoPanel.hidden=true;
 }
 galleryDialog.addEventListener('close',()=>{if(!galleryDialog.open) clearVideos();});
-function showVideos(project, loadFirst=false){
+function showVideos(project){
  clearVideos();
  const videos=project.videos || [];
  if(!videos.length) return;
@@ -960,9 +960,6 @@ function showVideos(project, loadFirst=false){
  const h=document.createElement('h4'); h.textContent='Videos de gameplay';
  const choices=document.createElement('div'); choices.className='video-choices';
  const screen=document.createElement('div'); screen.className='video-screen';
- const hint=document.createElement('p'); hint.className='video-hint';
- hint.textContent='Seleccioná un video para cargar el reproductor.';
- screen.append(hint);
  const buttons=[];
  const direct=document.createElement('div'); direct.className='video-controls';
  const directLink=document.createElement('a'); directLink.target='_blank'; directLink.rel='noopener noreferrer'; direct.append(directLink);
@@ -990,7 +987,7 @@ function showVideos(project, loadFirst=false){
  const note=document.createElement('p'); note.className='video-note';
  note.textContent='Si el reproductor no está disponible, usá el enlace directo a Google Drive o YouTube.';
  videoPanel.append(h,choices,screen,direct,note);
- if(loadFirst) buttons[0].click();
+ buttons[0].click();
 }
 let visibleProjects = [], activeProject = null;
 const prevProject = document.getElementById('prevProject');
@@ -1039,7 +1036,7 @@ function openGallery(project, idx=0, focusVideo=false){
    thumbs.append(b);
  });
  setHero(idx);
- showVideos(project, focusVideo);
+ showVideos(project);
  if(!galleryDialog.open) galleryDialog.showModal();
  galleryDialog.scrollTop=0;
  thumbs.scrollTop=0;
